@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Object Recognition App</h2>
+    <!-- Form to upload image and send it to backend -->
+    <form method="POST" enctype="multipart/form-data">
+        <!-- File input for selecting image -->
+        <input type="file" name="image" required>
+        <!-- Submit button to trigger prediction -->
+        <button type="submit">Identify Object</button>
+    </form>
+<!-- Display prediction result if available  it use for jinja2 connection bridge -->
+    {% if prediction %}
+        <h3>Prediction: {{ prediction }}</h3>
+    {% endif %}
+</body>
+</html>

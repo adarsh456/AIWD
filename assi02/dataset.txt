@@ -1,0 +1,5 @@
+ham	Hello, how are you?
+spam	Win a million dollars now!
+ham	Are we meeting today?
+spam	Click here for free prizes.
+ham	Let's go for a walk.

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Spam Classifier</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        input { padding: 10px; width: 300px; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; background: #28a745; color: white; border: none; cursor: pointer; }
+        #result { margin-top: 20px; font-weight: bold; color: blue; }
+    </style>
+</head>
+<body>
+    <h1>AI Text Classifier</h1>
+    <p>Enter a message below to check if it is Spam or Ham:</p>
+    
+    <input type="text" id="userMessage" placeholder="e.g. You won 1000 dollars!">
+    <button onclick="checkSpam()">Classify</button>
+
+    <div id="result"></div>
+
+    <script>
+        async function checkSpam() {
+            const msg = document.getElementById('userMessage').value;
+            const resultDiv = document.getElementById('result');
+
+            if (!msg) {
+                alert("Please type a message!");
+                return;
+            }
+
+            resultDiv.innerText = "Processing...";
+
+            try {
+                // Connect to your Node.js Server
+                const response = await fetch('/classify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: msg })
+                });
+
+                const data = await response.json();
+                resultDiv.innerText = "Result: " + data.prediction;
+            } catch (error) {
+                resultDiv.innerText = "Error connecting to server.";
+            }
+        }
+    </script>
+</body>
+</html>

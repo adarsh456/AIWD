@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sentiment Analysist</title>
+    <style>
+      body { text-align: center;}
+    </style>
+</head>
+<body>
+    <H2>Sentiment Analysis</H2>
+    <textarea  id="input" placeholder="enter your comment " ></textarea><br>
+    <button onclick="analyse()">Analysis</button>
+    <div id="result"></div>
+    
+
+    <script>
+        async function analyse() {
+            const text = document.getElementById("input").value;
+            const resultDev = document.getElementById("result");
+
+            //awat fetch mtlb ye dusra kam karega jab tak analyze ka result na aa
+            const response =await fetch('/analyze',
+                {
+                    method:'POST',
+                    headers: {'Content-Type' : 'application/json'},
+                    body:JSON.stringify({text:text})
+
+
+                }
+            );
+            const data = await response.json();
+            resultDev.innerText="sentiment"+data.sentiment;
+            
+        }
+    </script>
+</body>
+</html>

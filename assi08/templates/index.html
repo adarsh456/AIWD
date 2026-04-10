@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Speech Assistant</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        .container { border: 1px solid #ccc; display: inline-block; padding: 20px; border-radius: 10px; }
+        .section { margin-bottom: 20px; padding: 10px; border-bottom: 1px solid #eee; }
+        textarea { width: 300px; height: 100px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Speech Web Application</h2>
+
+    <div class="section">
+        <h3>Text to Speech</h3>
+        <form method="POST">
+            <textarea name="text" placeholder="Type something to speak..."></textarea><br><br>
+            <button type="submit" name="action" value="speak">Speak Out Loud</button>
+        </form>
+    </div>
+
+    <div class="section">
+        <h3>Speech to Text</h3>
+        <form method="POST">
+            <button type="submit" name="action" value="listen">Start Speaking</button>
+        </form>
+    </div>
+
+    <div class="result">
+        <strong>Result:</strong>
+        <p>{{ text }}</p>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Product Search</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; line-height: 1.6; }
+        .search-box { display: flex; gap: 10px; margin-bottom: 30px; }
+        input { flex: 1; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; }
+        button { padding: 12px 24px; background: #007BFF; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #0056b3; }
+        .result-item { background: #f9f9f9; padding: 15px; margin-bottom: 10px; border-radius: 8px; border-left: 5px solid #007BFF; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+
+    <h2>AI Product Finder</h2>
+    <p>Search for keywords like "electronics", "blue", or "laptop".</p>
+    
+    <div class="search-box">
+        <input type="text" id="queryInput" placeholder="What are you looking for?">
+        <button onclick="performSearch()">Search</button>
+    </div>
+
+    <div id="resultsContainer">
+        </div>
+
+    <script>
+        async function performSearch() {
+            const query = document.getElementById('queryInput').value;
+            const container = document.getElementById('resultsContainer');
+            
+            if (!query.trim()) return;
+
+            container.innerHTML = '<em>Thinking...</em>';
+
+            try {
+                const response = await fetch('/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query })
+                });
+
+                const data = await response.json();
+                container.innerHTML = ''; // Clear "Thinking..."
+
+                if (data.length === 0) {
+                    container.innerHTML = '<p>No matching products found.</p>';
+                    return;
+                }
+
+                data.forEach(product => {
+                    const div = document.createElement('div');
+                    div.className = 'result-item';
+                    div.innerHTML = `<strong>${product.name}</strong><br><small>Product ID: #${product.id}</small>`;
+                    container.appendChild(div);
+                });
+
+            } catch (error) {
+                console.error("Error:", error);
+                container.innerHTML = '<p style="color:red">Error connecting to the AI server.</p>';
+            }
+        }
+
+        // Allow pressing "Enter" to search
+        document.getElementById('queryInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') performSearch();
+        });
+    </script>
+</body>
+</html>

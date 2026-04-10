@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>AI Security Shield</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding-top: 50px; }
+        #result { margin-top: 20px; font-weight: bold; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <h2>AI Security Check (Naive Bayes)</h2>
+    <input type="text" id="userInput" placeholder="Enter request data..." style="width: 300px; padding: 10px;">
+    <button onclick="analyzeText()" style="padding: 10px 20px; cursor: pointer;">Check</button>
+
+    <div id="result"></div>
+
+    <script>
+        async function analyzeText() {
+            const text = document.getElementById('userInput').value;
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerText = "Analyzing...";
+
+            const response = await fetch('/check', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: text })
+            });
+
+            const data = await response.json();
+            resultDiv.innerText = "Status: " + data.status;
+            resultDiv.style.color = data.status.includes("Attack") ? "red" : "green";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentiment Analysis</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        textarea { width: 300px; height: 100px; padding: 10px; }
+        #result { margin-top: 20px; font-weight: bold; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <h2>Sentiment Analysis</h2>
+    <textarea id="userInput" placeholder="Type your comment..."></textarea><br>
+    <button onclick="analyzeSentiment()">Analyze</button>
+    
+    <div id="result"></div>
+
+    <script>
+        async function analyzeSentiment() {
+            const text = document.getElementById('userInput').value;
+            const resultDiv = document.getElementById('result');
+
+            // Send POST request to Flask
+            const response = await fetch('/analyze', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: text })
+            });
+
+            const data = await response.json();
+            resultDiv.innerText = "Sentiment: " + data.sentiment;
+        }
+    </script>
+</body>
+</html>

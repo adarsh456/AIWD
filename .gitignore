@@ -1,0 +1,43 @@
+# Dependency directories
+**/node_modules/
+
+# Package manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build and coverage outputs
+**/build/
+**/dist/
+**/coverage/
+
+# Python cache and virtual environments
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.venv/
+**/venv/
+**/env/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Runtime files
+*.log
+*.pid

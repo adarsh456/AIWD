@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pure JS AI Classifier</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #f4f4f4; }
+        .container { background: white; padding: 20px; display: inline-block; margin-top: 50px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input { padding: 10px; width: 250px; }
+        button { padding: 10px; cursor: pointer; background: #007bff; color: white; border: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Spam Detector (Node.js)</h1>
+        <input type="text" id="msg" placeholder="Type message here...">
+        <button onclick="classify()">Check</button>
+        <h2 id="out"></h2>
+    </div>
+
+    <script>
+        async function classify() {
+            const msg = document.getElementById('msg').value;
+            const res = await fetch('/classify', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ message: msg })
+            });
+            const data = await response.json();
+            document.getElementById('out').innerText = "Result: " + data.prediction;
+        }
+    </script>
+</body>
+</html>
